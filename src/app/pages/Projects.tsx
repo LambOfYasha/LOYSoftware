@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router";
 import {
   ArrowRight,
   BookOpen,
@@ -65,6 +66,19 @@ const projects = [
     action: "Visit platform",
   },
   {
+    title: "The LOY Tribe",
+    short: "Tribe",
+    family: "Connect",
+    category: "Community · Stewardship · Opportunity",
+    status: "Proposed initiative · In planning",
+    description:
+      "A proposed voluntary community connecting people across technology, education, creative work, ministry, and independent endeavors through goodwill, responsible stewardship, and mutual accountability.",
+    Icon: Users,
+    kind: "internal" as const,
+    href: "/projects#loy-tribe",
+    action: "Explore the proposed vision",
+  },
+  {
     title: "Biblically Guided Live Content",
     short: "Live",
     family: "Connect",
@@ -81,6 +95,13 @@ const projects = [
 
 export function Projects() {
   const p = usePalette();
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash === "#loy-tribe") {
+      document.getElementById("loy-tribe")?.scrollIntoView({ block: "start" });
+    }
+  }, [hash]);
 
   return (
     <div className="flex flex-col transition-colors duration-500">
@@ -208,6 +229,70 @@ export function Projects() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section
+        id="loy-tribe"
+        aria-labelledby="loy-tribe-title"
+        className="scroll-mt-24 py-14 px-4 sm:px-6"
+        style={{ background: p.sectionAlt }}
+      >
+        <div className="max-w-5xl mx-auto">
+          <article className="rounded-3xl p-6 sm:p-8" style={{ background: p.cardBg, border: `1px solid ${p.accentBorder}` }}>
+            <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: p.accent }}>
+              Proposed community initiative · Working title
+            </div>
+            <h2 id="loy-tribe-title" className="mt-2 text-3xl font-bold" style={{ color: p.heading, fontFamily: "'Space Grotesk', sans-serif" }}>
+              The LOY Tribe
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed" style={{ color: p.body }}>
+              The LOY Tribe is a proposed voluntary community intended to encourage learning, creativity,
+              technological independence, goodwill, and mutually beneficial collaboration. Participants could
+              explore opportunities in software, content creation, education, administration, ministry,
+              and independent entrepreneurship while retaining their own rights and independence.
+            </p>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              <div>
+                <h3 className="font-semibold" style={{ color: p.heading }}>Inspired expression, not substitution</h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: p.body }}>
+                  Biblical principles of willing contribution, craftsmanship, and stewardship, including those
+                  associated with the Old Testament Tabernacle, inspire the concept. It is not a modern
+                  Tabernacle, the Kingdom of God, a replacement for Scripture or the body of Christ, or a
+                  sovereign authority. The community would respect applicable civil laws.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold" style={{ color: p.heading }}>Independence and accountability</h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: p.body }}>
+                  The proposed model emphasizes reciprocal intellectual property protection, privacy, freedom
+                  of participation, and independent internal accountability. Organizational roles and commercial
+                  membership would not determine a person's spiritual standing.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold" style={{ color: p.heading }}>Technology and opportunity</h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: p.body }}>
+                  Related LOY plans include local-first software and AI infrastructure, a personalized operating
+                  environment, education, and a lifetime software membership with eligible shared-source access
+                  as an additional benefit, subject to applicable licensing.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold" style={{ color: p.heading }}>Participation and contributions</h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: p.body }}>
+                  Alternative membership payments through agreed goods, intellectual contributions, or eligible
+                  services are being considered. Community and ministry participation would remain distinct from
+                  commercial membership; no purchase or contribution is required to pursue spiritual fellowship.
+                </p>
+              </div>
+            </div>
+            <p className="mt-6 text-xs leading-relaxed" style={{ color: p.muted }}>
+              Planning notice: The name, membership terms, alternative payments, and accountability procedures
+              are still under development. This overview is not a launch announcement, recruitment offer, or
+              offer to purchase membership or invest.
+            </p>
+          </article>
         </div>
       </section>
 
